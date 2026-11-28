@@ -1,116 +1,96 @@
-import {Permanent_Marker} from 'next/font/google';
-import clsx from 'clsx';
+import type {ReactNode} from 'react';
+import ContactForm from '@/components/ContactForm';
 import Link from '@/components/Link';
+import {EMAIL} from '@/config';
 
-const permMark = Permanent_Marker({weight: '400', subsets: ['latin']});
+const channels = [
+  {name: 'YouTube', href: 'https://www.youtube.com/@AndrewHuth'},
+  {name: 'Substack', href: 'https://andrewhuth.substack.com'},
+  {name: 'LinkedIn', href: 'https://www.linkedin.com/in/andrewhuth2'},
+  {name: 'GitHub', href: 'https://github.com/ahuth'},
+];
 
 export default function Home() {
   return (
-    <>
-      <header className="space-y-4">
-        <h1 className={clsx('text-4xl', permMark.className)}>Andrew Huth</h1>
-        <p>
-          Building accessible stuff for the web. Especially in React, Next,
-          TypeScript.
+    <div className="mx-auto max-w-xl px-5 py-10 sm:py-14">
+      <header>
+        <h1 className="font-display text-4xl sm:text-5xl">Andrew Huth</h1>
+        <p className="mt-3 text-xl/snug font-normal sm:text-2xl/snug">
+          Building product quality into{' '}
+          <span className="whitespace-nowrap">AI-powered</span> engineering
+          workflows.
         </p>
       </header>
-      <main className="space-y-6 pt-4">
-        <section>
-          <h2 className="sr-only">Links</h2>
-          <ul className="flex flex-wrap gap-2 sm:gap-4">
-            <li>
-              <Link href="https://andrewhuth.substack.com">Writing</Link>
-            </li>
-            <li>
-              <Link href="https://github.com/ahuth">Code</Link>
-            </li>
-            <li>
-              <Link href="https://www.linkedin.com/in/andrewhuth2">
-                LinkedIn
-              </Link>
-            </li>
-            <li>
-              <Link href="mailto:ahuth@huth.me">Email</Link>
-            </li>
+
+      <main>
+        <Section title="Links">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {channels.map((channel) => (
+              <li key={channel.name}>
+                <Link href={channel.href}>{channel.name}</Link>
+              </li>
+            ))}
           </ul>
-        </section>
-        <section>
-          <h2>Side projects</h2>
-          <ul className="list-inside list-disc">
-            <li>
-              <Link href="https://ahuth.github.io/raycast/">
-                Raycasting in React
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/conway4/">
-                Conway's Game of Life #4 (typescript)
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/conway5/">
-                Conway's Game of Life #5 (wasm)
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/checkbox-life/">
-                Checkbox Life
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/tetris/">Tetris</Link>
-            </li>
-            <li>
-              <Link href="https://github.com/ahuth/raytrace2/">
-                Raytrace #2
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/automata">
-                Elementary cellular automata
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/stack-machine">
-                Stack machine
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/dice-concept-1">
-                Dice Concept #1
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/branching-concept-1">
-                Branching Concept #1
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/svg-morph-concept">
-                SVG morph concept
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/sprite-concept-1">
-                Sprite concept #1
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/sprite-concept-2">
-                Sprite concept #2
-              </Link>
-            </li>
-            <li>
-              <Link href="https://ahuth.github.io/flappy-flap-2">
-                Flappy Flap 2
-              </Link>
-            </li>
-            <li>
-              <Link href="https://dailydone.work">Daily Done</Link>
-            </li>
-          </ul>
-        </section>
+        </Section>
+
+        <a
+          href="https://getvector.sh"
+          className="hover:border-muted border-rule mt-10 block rounded-xl border px-5 py-4 transition-colors sm:mt-12"
+        >
+          <p className="text-muted text-sm font-medium tracking-wide uppercase">
+            What I’m building
+          </p>
+          <div className="mt-2 flex items-center gap-2.5">
+            {/* Static export serves this as-is, so next/image adds nothing. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/vector-icon.png"
+              alt=""
+              width={28}
+              height={28}
+              className="size-7"
+            />
+            <span className="text-xl font-semibold">Vector</span>
+            <span aria-hidden="true" className="text-muted ml-auto">
+              ↗
+            </span>
+          </div>
+          <p className="text-muted mt-1">
+            An integrated engineering environment for working with coding
+            agents.
+          </p>
+        </a>
+
+        <Section title="Work with me" id="contact">
+          <p>
+            I help teams improve UX quality, frontend architecture, and{' '}
+            <span className="whitespace-nowrap">AI-powered</span> engineering
+            workflows.
+          </p>
+          <p className="mt-3">
+            Have something in mind I can help with?{' '}
+            <Link href={`mailto:${EMAIL}`}>{EMAIL}</Link>
+          </p>
+          <div className="mt-4">
+            <ContactForm />
+          </div>
+        </Section>
       </main>
-    </>
+    </div>
+  );
+}
+
+type SectionProps = {
+  title: string;
+  id?: string;
+  children: ReactNode;
+};
+
+function Section({title, id, children}: SectionProps) {
+  return (
+    <section id={id} className="mt-10 scroll-mt-6 sm:mt-12">
+      <h2 className="mb-2 text-xl font-semibold">{title}</h2>
+      {children}
+    </section>
   );
 }
