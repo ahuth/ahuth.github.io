@@ -6,7 +6,7 @@
     "dev": "next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "next lint",
+    "lint": "eslint .",
     "start": "npm run dev",
     "types": "tsc --noEmit",
     "validate": "npm run format:check && npm run lint && npm run types"
@@ -30,6 +30,6 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "~6.0.3"
   }
 }
