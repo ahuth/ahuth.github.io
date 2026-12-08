@@ -1,1 +1,21 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-ink: #eeeeee;
+  --color-muted: #b4b4b4;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}

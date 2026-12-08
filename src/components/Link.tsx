@@ -21,19 +21,23 @@ const colors = [
   'text-teal-300',
 ];
 
-let colorIndex = 0;
+// A stable color per URL, so a link's color never depends on render order.
+function colorFor(href: string = '') {
+  let hash = 0;
+  for (const char of href) {
+    hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  }
+  return colors[hash % colors.length];
+}
 
 type Props = ComponentProps<'a'>;
 
 export default function Link({children, className, ...props}: Props) {
-  // Increment the color index so each link gets a different (but non-random) color.
-  colorIndex += 1;
-
   return (
     <a
       className={clsx(
-        colors[colorIndex % colors.length],
-        'underline',
+        colorFor(props.href),
+        'underline decoration-1 underline-offset-[0.18em] hover:decoration-2',
         className,
       )}
       {...props}
