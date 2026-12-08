@@ -5,7 +5,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Andrew Huth',
   description:
-    'Building accessible stuff for the web. Especially in React, Next, TypeScript.',
+    'Building accessibility and UX quality into the engineering process, especially when agents are writing the code.',
 };
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 export default function RootLayout({children}: Props) {
   return (
     <html lang="en">
-      <body className="mx-auto min-h-screen max-w-xl bg-black font-sans text-xl font-light text-white sm:py-6">
+      <body className="mx-auto min-h-screen max-w-xl bg-black px-5 py-8 font-sans text-xl font-light text-white sm:py-12">
         {children}
       </body>
     </html>
