@@ -1,20 +1,171 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-ink: #eeeeee;
+:root {
+  color-scheme: dark;
+  --paper: #090909;
+  --ink: #f2ede5;
+  --muted: #b1aaa3;
+  --accent: #ef986c;
+  --rule: #363330;
 }
-
-@layer base {
-  :root {
-    color-scheme: dark;
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+}
+::selection {
+  background: #ef986c;
+  color: #151515;
+}
+main {
+  width: min(calc(100% - 3rem), 41rem);
+  margin: auto;
+  padding: clamp(2rem, 7vw, 5rem) 0;
+}
+.masthead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.65rem, 7vw, 4.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+  transform: rotate(-3deg);
+}
+.landscape {
+  width: 38%;
+  color: #c2b8a8;
+  flex: none;
+}
+.intro {
+  max-width: 32rem;
+  margin-top: 1.6rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.work {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.work a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #77716b;
+  text-underline-offset: 0.21em;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  margin-top: 1.05rem;
+}
+nav a {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  padding: 0.4rem 0;
+  font-weight: 550;
+}
+nav span {
+  color: var(--accent);
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+a:hover,
+.work a:hover {
+  color: var(--accent);
+}
+section {
+  margin-top: 3rem;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+  font:
+    600 0.77rem/1.5 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+h2::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
+.projects {
+  margin-top: 0.65rem;
+}
+.projects a {
+  display: grid;
+  grid-template-columns: 2.65rem 1fr auto;
+  grid-template-areas: 'mark name arrow' 'mark description arrow';
+  align-items: center;
+  gap: 0.1rem 1.1rem;
+  padding: 0.85rem 0.55rem;
+  margin-inline: -0.55rem;
+  border-radius: 0.4rem;
+}
+.project-mark {
+  grid-area: mark;
+  width: 100%;
+  border: 1px solid #45403b;
+  border-radius: 0.4rem;
+  fill: #cfc1af;
+  background: linear-gradient(150deg, #23211f, #141313);
+}
+.project-name {
+  grid-area: name;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.description {
+  grid-area: description;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.arrow {
+  grid-area: arrow;
+  color: #a49b91;
+}
+.projects a:is(:hover, :focus-visible) {
+  background: #191817;
+}
+.projects a:is(:hover, :focus-visible) :is(.project-mark, .arrow) {
+  fill: var(--accent);
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: transform 160ms ease;
   }
-
-  html {
-    -webkit-text-size-adjust: 100%;
+  .projects a:is(:hover, :focus-visible) .arrow {
+    transform: translate(2px, -2px);
   }
-
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+}
+@media (max-width: 34rem) {
+  .landscape {
+    width: 28%;
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .projects a {
+    column-gap: 0.8rem;
+  }
+  nav ul {
+    column-gap: 1rem;
   }
 }

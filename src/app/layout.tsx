@@ -15,9 +15,7 @@ type Props = {
 export default function RootLayout({children}: Props) {
   return (
     <html lang="en">
-      <body className="text-ink mx-auto min-h-screen max-w-[36rem] bg-black px-5 py-10 font-sans text-lg/7 font-normal sm:px-8 sm:py-16">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
