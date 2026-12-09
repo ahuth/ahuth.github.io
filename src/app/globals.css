@@ -147,7 +147,25 @@ h2::after {
   fill: var(--accent);
   color: var(--accent);
 }
+@keyframes ridge-wave {
+  0%,
+  100% {
+    d: var(--ridge-0);
+  }
+  25% {
+    d: var(--ridge-1);
+  }
+  50% {
+    d: var(--ridge-2);
+  }
+  75% {
+    d: var(--ridge-3);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .landscape-ridge {
+    animation: ridge-wave 5s linear infinite;
+  }
   .arrow {
     transition: transform 160ms ease;
   }

@@ -1,3 +1,5 @@
+import type {CSSProperties} from 'react';
+
 // Sample a height field one ridge at a time, painting distant ridges first.
 function height(x: number, z: number) {
   const peak = (center: number, depth: number, width: number) =>
@@ -41,20 +43,33 @@ export default function Landscape() {
       <g mask="url(#vignette)">
         {Array.from({length: 31}, (_, row) => {
           const depth = row / 30;
-          const points = Array.from({length: 89}, (_, i) => {
-            const x = i * 3;
-            const y = 71 + 53 * depth - height(x, depth);
-            return x + ',' + y.toFixed(1);
-          }).join(' ');
+          const samples = Array.from({length: 67}, (_, i) => {
+            const x = i * 4;
+            return {x, y: 71 + 53 * depth - height(x, depth)};
+          });
+          function contour(phase: number, amplitude: number) {
+            const points = samples.map(({x, y}) => {
+              const wave = Math.sin(x / 24 - depth * 4 - phase);
+              return x + ',' + (y + amplitude * wave).toFixed(1);
+            });
+            return 'M' + points.join(' L') + ' L264,130 L0,130 Z';
+          }
+          const frames = Object.fromEntries(
+            Array.from({length: 4}, (_, i) => [
+              '--ridge-' + i,
+              `path("${contour((i * Math.PI) / 2, 5)}")`,
+            ]),
+          );
           return (
-            <g key={row}>
-              <polygon points={points + ' 264,127 0,127'} fill="var(--paper)" />
-              <polyline
-                points={points}
-                stroke="currentColor"
-                strokeWidth=".85"
-              />
-            </g>
+            <path
+              key={row}
+              className="landscape-ridge"
+              d={contour(0, 0)}
+              style={frames as CSSProperties}
+              fill="var(--paper)"
+              stroke="currentColor"
+              strokeWidth=".85"
+            />
           );
         })}
       </g>
