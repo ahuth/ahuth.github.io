@@ -43,28 +43,14 @@ const projects: Project[] = [
     description: 'The game, in the browser.',
   },
   {
-    name: 'Raytracer',
-    href: 'https://github.com/ahuth/raytrace2/',
-    description: 'Built by following Ray Tracing in One Weekend.',
-  },
-  {
-    name: 'Elementary cellular automata',
-    href: 'https://ahuth.github.io/automata',
-    description: 'One-dimensional automata, row by row.',
+    name: 'Spacedive',
+    href: 'https://huth.me/spacedive',
+    description:
+      'Skydive from orbit, dodge the Moon, and parachute onto a patch of Earth you picked from space.',
     image: {
-      src: '/projects/automata.png',
-      alt: 'Screenshot of Rule 30 elementary cellular automaton',
+      src: '/projects/spacedive.png',
+      alt: 'Spacedive at sunrise over Japan, with the Moon ahead',
     },
-  },
-  {
-    name: 'Stack machine',
-    href: 'https://ahuth.github.io/stack-machine',
-    description: 'A small stack-based virtual machine.',
-  },
-  {
-    name: 'Flappy Flap 2',
-    href: 'https://ahuth.github.io/flappy-flap-2',
-    description: 'A Flappy Bird-style game.',
   },
 ];
 
