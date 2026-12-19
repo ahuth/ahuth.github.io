@@ -112,12 +112,7 @@ export default function Home() {
         <ul>
           {profiles.map(([name, href]) => (
             <li key={href}>
-              <a href={href}>
-                {name}
-                <span className="arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+              <a href={href}>{name}</a>
             </li>
           ))}
         </ul>
@@ -130,12 +125,7 @@ export default function Home() {
             <li key={href}>
               <a className="project-link" href={href}>
                 <span className="project-body">
-                  <span className="project-title">
-                    {name}
-                    <span className="arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </span>
+                  <span className="project-title">{name}</span>
                   <span className="description">{description}</span>
                 </span>
                 {image && (

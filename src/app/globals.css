@@ -107,28 +107,20 @@ nav ul {
 }
 
 nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
+  display: inline-block;
   padding: 0.25rem 0;
   color: var(--fg);
   font-size: 1rem;
   font-weight: 500;
-  transition: opacity 150ms ease;
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 150ms ease;
 }
 
 nav a:hover {
-  opacity: 0.72;
-}
-
-.arrow {
-  color: var(--fg-tertiary);
-  font-size: 0.8em;
-  transition: color 150ms ease;
-}
-
-a:hover .arrow {
-  color: var(--fg);
+  text-decoration-color: var(--fg);
 }
 
 a:focus-visible {
@@ -182,13 +174,21 @@ h2 {
 }
 
 .project-title {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  align-self: flex-start;
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.project-link:hover .project-title,
+.project-link:focus-visible .project-title {
+  text-decoration-color: var(--fg);
 }
 
 .description {
