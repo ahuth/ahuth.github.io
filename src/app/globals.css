@@ -124,9 +124,7 @@ nav a:hover {
 .arrow {
   color: var(--fg-tertiary);
   font-size: 0.8em;
-  transition:
-    color 150ms ease,
-    transform 150ms ease;
+  transition: color 150ms ease;
 }
 
 a:hover .arrow {
@@ -212,12 +210,6 @@ h2 {
 
 .project-link:hover .project-thumb {
   border-color: var(--border-hover);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:hover .arrow {
-    transform: translate(1.5px, -1.5px);
-  }
 }
 
 @media (max-width: 34rem) {
