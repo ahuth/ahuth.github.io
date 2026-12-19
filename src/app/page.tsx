@@ -22,11 +22,19 @@ const projects: Project[] = [
     name: 'Conway’s Game of Life (TypeScript)',
     href: 'https://ahuth.github.io/conway4/',
     description: 'The classic cellular automaton in plain TypeScript.',
+    image: {
+      src: '/projects/conway4.png',
+      alt: 'Screenshot of Conway’s Game of Life in TypeScript',
+    },
   },
   {
     name: 'Conway’s Game of Life (Wasm)',
     href: 'https://ahuth.github.io/conway5/',
     description: 'The same simulation, with the core in WebAssembly.',
+    image: {
+      src: '/projects/conway5.png',
+      alt: 'Screenshot of Conway’s Game of Life in WebAssembly',
+    },
   },
   {
     name: 'Checkbox Life',
@@ -41,6 +49,10 @@ const projects: Project[] = [
     name: 'Tetris',
     href: 'https://ahuth.github.io/tetris/',
     description: 'The game, in the browser.',
+    image: {
+      src: '/projects/tetris.png',
+      alt: 'Screenshot of Tetris in the browser',
+    },
   },
   {
     name: 'Spacedive',
