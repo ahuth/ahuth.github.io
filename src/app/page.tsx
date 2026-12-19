@@ -1,3 +1,7 @@
+import {Permanent_Marker} from 'next/font/google';
+
+const signature = Permanent_Marker({weight: '400', subsets: ['latin']});
+
 type Project = {
   name: string;
   href: string;
@@ -78,7 +82,7 @@ export default function Home() {
   return (
     <main>
       <header>
-        <h1>Andrew Huth</h1>
+        <h1 className={signature.className}>Andrew Huth</h1>
         <p className="intro">
           Building accessibility and UX quality into the engineering process,
           especially when agents are writing the code.
