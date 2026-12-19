@@ -148,6 +148,12 @@ h2 {
 
 .projects li + li {
   border-top: 1px solid var(--border);
+  transition: border-color 150ms ease;
+}
+
+.projects li:has(.project-link:is(:hover, :focus-visible)),
+.projects li:has(.project-link:is(:hover, :focus-visible)) + li {
+  border-top-color: transparent;
 }
 
 .project-link {
