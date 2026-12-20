@@ -68,6 +68,15 @@ const projects: Project[] = [
       alt: 'Spacedive at sunrise over Japan, with the Moon ahead',
     },
   },
+  {
+    name: 'Amberwind Isles',
+    href: 'https://huth.me/courier',
+    description: 'Open world (a small one) 3D platforming tech demo',
+    image: {
+      src: '/projects/courier.png',
+      alt: 'A fox in the sunlit Amberwind Isles market',
+    },
+  },
 ];
 
 const profiles = [
