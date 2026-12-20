@@ -4,6 +4,7 @@ const signature = Permanent_Marker({weight: '400', subsets: ['latin']});
 
 type Project = {
   name: string;
+  year: number;
   href: string;
   description: string;
   image?: {
@@ -15,6 +16,7 @@ type Project = {
 const projects: Project[] = [
   {
     name: 'Raycasting in React',
+    year: 2017,
     href: 'https://ahuth.github.io/raycast/',
     description: 'A first-person 3D view drawn with raycasting.',
     image: {
@@ -23,7 +25,18 @@ const projects: Project[] = [
     },
   },
   {
+    name: 'Tetris',
+    year: 2019,
+    href: 'https://ahuth.github.io/tetris/',
+    description: 'The game, in the browser.',
+    image: {
+      src: '/projects/tetris.png',
+      alt: 'Screenshot of Tetris in the browser',
+    },
+  },
+  {
     name: 'Conway’s Game of Life (TypeScript)',
+    year: 2021,
     href: 'https://ahuth.github.io/conway4/',
     description: 'The classic cellular automaton in plain TypeScript.',
     image: {
@@ -33,6 +46,7 @@ const projects: Project[] = [
   },
   {
     name: 'Conway’s Game of Life (Wasm)',
+    year: 2023,
     href: 'https://ahuth.github.io/conway5/',
     description: 'The same simulation, with the core in WebAssembly.',
     image: {
@@ -42,6 +56,7 @@ const projects: Project[] = [
   },
   {
     name: 'Checkbox Life',
+    year: 2024,
     href: 'https://ahuth.github.io/checkbox-life/',
     description: 'Game of Life played on a grid of checkboxes.',
     image: {
@@ -50,16 +65,8 @@ const projects: Project[] = [
     },
   },
   {
-    name: 'Tetris',
-    href: 'https://ahuth.github.io/tetris/',
-    description: 'The game, in the browser.',
-    image: {
-      src: '/projects/tetris.png',
-      alt: 'Screenshot of Tetris in the browser',
-    },
-  },
-  {
     name: 'Spacedive',
+    year: 2026,
     href: 'https://huth.me/spacedive',
     description:
       'Skydive from orbit, dodge the Moon, and parachute onto a patch of Earth you picked from space.',
@@ -70,6 +77,7 @@ const projects: Project[] = [
   },
   {
     name: 'Amberwind Isles',
+    year: 2026,
     href: 'https://huth.me/courier',
     description: 'Open world (a small one) 3D platforming tech demo',
     image: {
@@ -130,11 +138,16 @@ export default function Home() {
       <section aria-labelledby="projects">
         <h2 id="projects">Side projects</h2>
         <ul className="projects">
-          {projects.map(({href, name, description, image}) => (
+          {projects.map(({href, name, year, description, image}) => (
             <li key={href}>
               <a className="project-link" href={href}>
                 <span className="project-body">
-                  <span className="project-title">{name}</span>
+                  <span className="project-header">
+                    <span className="project-title">{name}</span>
+                    <time className="project-year" dateTime={String(year)}>
+                      {year}
+                    </time>
+                  </span>
                   <span className="description">{description}</span>
                 </span>
                 {image && (
