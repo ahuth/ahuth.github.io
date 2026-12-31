@@ -76,13 +76,13 @@ const projects: Project[] = [
     },
   },
   {
-    name: 'Amberwind Isles',
+    name: 'Quiet Ascent (DEMO)',
     year: 2026,
-    href: 'https://huth.me/courier',
-    description: 'Open world (a small one) 3D platforming tech demo',
+    href: 'https://huth.me/quiet-ascent/',
+    description: 'A chill 3D platformer focused on exploration.',
     image: {
-      src: '/projects/courier.png',
-      alt: 'A fox in the sunlit Amberwind Isles market',
+      src: '/projects/quiet-ascent.png',
+      alt: 'Ada overlooking a wooded valley with a radio tower and a snowcapped mountain',
     },
   },
 ];
